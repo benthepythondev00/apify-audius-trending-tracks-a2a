@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Audius Trending Tracks Scraper",
+    "description": "Collect Audius records and export id, user id, name, title, url, created at as structured JSON, CSV or Excel data.",
+    "url": "https://apify-audius-trending-tracks-a2a.example.com/a2a",
+    "version": "1.0.1",
+    "capabilities": [
+      {
+        "name": "trending_tracks",
+        "description": "Fetch the current Audius trending tracks chart and return one normalized row per track.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Number of trending tracks to collect from the Audius trending chart (1 to 1000). Default 3."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One normalized Audius trending track with fields id, user_id, name (artist), title, url, created_at, user_created_at, updated_at, user_updated_at, slug, bpm, genre, user_id_2, duration, source, scraped_at. When the run found no tracks, the single row is {\"status\": \"no_results\", \"message\": \"...\"}."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "trending_summary",
+        "description": "Summarize the returned trending tracks by genre, artist, BPM, duration and missing field counts.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Number of trending tracks to collect from the Audius trending chart (1 to 1000). Default 3."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "track_count": {
+                  "type": "integer"
+                },
+                "unique_artists": {
+                  "type": "integer"
+                },
+                "no_results_rows": {
+                  "type": "integer"
+                },
+                "bpm": {
+                  "type": "object"
+                },
+                "duration_seconds": {
+                  "type": "object"
+                },
+                "total_duration_seconds": {
+                  "type": "number"
+                },
+                "genres": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "artists": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "missing_fields": {
+                  "type": "object"
+                },
+                "created_at_range": {
+                  "type": "object"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-6DKa7XhCneaE5JY6n-prma3De2FN-audius-trending-tracks-scraper.png",
+    "agent_card_url": "https://apify-audius-trending-tracks-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/audius-trending-tracks-scraper"
+  }
+]

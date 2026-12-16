@@ -1,0 +1,83 @@
+{
+  "name": "Audius Trending Tracks Scraper",
+  "description": "Collect Audius records and export id, user id, name, title, url, created at as structured JSON, CSV or Excel data.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-audius-trending-tracks-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.1",
+  "documentationUrl": "https://apify.com/benthepythondev/audius-trending-tracks-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "audius.trending_tracks",
+      "name": "Fetch Audius trending tracks",
+      "description": "Fetch the current Audius trending tracks chart and return one normalized row per track: id, user_id, name (artist), title, url, created_at, user_created_at, updated_at, user_updated_at, slug, bpm, genre, user_id_2, duration, source and scraped_at. Maps directly to the Apify Actor input schema: maxResults (1 to 1000 tracks, default 3).",
+      "tags": [
+        "audius",
+        "trending-tracks",
+        "music-charts",
+        "music-data",
+        "apify"
+      ],
+      "examples": [
+        "Get the top 10 trending tracks on Audius",
+        "What is trending on Audius right now?",
+        "{\"maxResults\": 10}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "audius.trending_summary",
+      "name": "Summarize the Audius trending chart",
+      "description": "Run the same trending tracks fetch and return deterministic chart findings computed only from the returned rows: track count, unique artists, BPM and duration statistics, lowercased genre distribution, per-artist track counts, created_at range and missing value counts for the core output fields. No figure is estimated or invented.",
+      "tags": [
+        "audius-summary",
+        "music-analytics",
+        "genre-analysis",
+        "bpm",
+        "apify"
+      ],
+      "examples": [
+        "Summarize the top 10 trending tracks on Audius by genre and BPM",
+        "Which artists have the most tracks in the Audius trending chart?",
+        "{\"skill\": \"audius.trending_summary\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-6DKa7XhCneaE5JY6n-prma3De2FN-audius-trending-tracks-scraper.png"
+}
